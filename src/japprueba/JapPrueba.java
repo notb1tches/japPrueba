@@ -6,15 +6,32 @@ package japprueba;
 
 /**
  *
- * @author pablo
+ * @author 
  */
 public class JapPrueba {
-
+    
+public static Productos objProductos;
+public static Clientes objClientes;
+public static Pedidos objPedidos;  
     /**
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        
+     objProductos = new Productos();
+     objClientes = new Clientes();
+     objPedidos = new Pedidos();
+        
+    
+     Clientes cli=objClientes.InfoClientes("jessi","3318869601","cuauhtemoc 43 A","jessicaramos8354@gmail.com","2");
+     System.out.println(cli.nombre + " " + cli.direccion + " " + cli.email + " " + cli.id + " " + cli.numTel);
+     
+     Productos pro=objProductos.InfoProductos("adidas" , "5,000","grande","negros", "tenis");
+      System.out.println(pro.marca + " " + pro.precio + " " + pro.tamaño + " " + pro.color + " " + pro.nombre);
+     
+      Pedidos pe=objPedidos.InfoPedidos("51" , "18/07/2026", "normal", "2,000", "5");
+      System.out.println(pe.id_pedido + " " + pe.fecha + " " + pe.estado + " " + pe.total + " " + pe.cantidad);
+     
     }
     
 }
