@@ -6,6 +6,7 @@ package japprueba;
 
 /**
  *
+<<<<<<< HEAD
  * @author antoine
  */
 public class Clientes {
@@ -28,3 +29,4 @@ public class Clientes {
        
    }
 }
+
