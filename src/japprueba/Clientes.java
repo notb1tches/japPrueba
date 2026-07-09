@@ -4,6 +4,10 @@
  */
 package japprueba;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.PreparedStatement;
 /**
  *
 <<<<<<< HEAD
@@ -28,5 +32,33 @@ public class Clientes {
        return cli;
        
    }
+   public void insert(Connection conexion, Clientes cli) {
+        String query = "INSERT INTO clientes(id, nombre, numtel, direccion, email) VALUES (?, ?, ?, ?, ?)";
+
+        try {
+            PreparedStatement ps = conexion.prepareStatement(query);
+
+            ps.setInt(1, Integer.parseInt(cli.id));
+            ps.setString(2, cli.nombre);
+            ps.setString(3, cli.numTel);
+            ps.setString(4, cli.direccion);
+            ps.setString(5, cli.email);
+
+            int filasInsertadas = ps.executeUpdate();
+
+            if (filasInsertadas > 0) {
+                System.out.println("Cliente insertado correctamente");
+            } else {
+                System.out.println("No se insertó el cliente");
+            }
+
+            ps.close();
+
+        } catch (SQLException e) {
+            System.err.println("Error al insertar cliente");
+            System.err.println(e.toString());
+        }
+    }
 }
+
 
